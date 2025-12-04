@@ -109,4 +109,4 @@ if __name__ == '__main__':
     run_sql_migrations()
 
     logger.info('Starting Flask server...')
-    app.run(host='0.0.0.0', port=5123)
+    app.run(host='0.0.0.0', port=5000)
