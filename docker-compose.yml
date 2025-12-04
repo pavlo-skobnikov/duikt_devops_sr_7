@@ -1,4 +1,19 @@
 services:
+  app:
+    build: .
+    container_name: flask-app
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: application
+      DB_USER: admin
+      DB_PASSWORD: admin
+    ports:
+      - "5123:5123"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
   postgres:
     image: postgres:18
     container_name: application-db
